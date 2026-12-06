@@ -56,10 +56,10 @@ export const KpiStrip: React.FC<KpiStripProps> = ({ summary, onInspectAnomalies 
         </div>
       </article>
 
-      {/* 2. Montant rapproché */}
+      {/* 2. Montant réparti par commune */}
       <article className="rounded-[10px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-medium text-[#64748B]">Montant rapproché</span>
+          <span className="text-[13px] font-medium text-[#64748B]">Montant réparti par commune</span>
           <span className="font-mono-num text-[12px] font-semibold text-[#10B981]">
             {summary.matchRatePct.toFixed(1)}% des lignes
           </span>
@@ -82,10 +82,10 @@ export const KpiStrip: React.FC<KpiStripProps> = ({ summary, onInspectAnomalies 
         </div>
       </article>
 
-      {/* 3. Montant non rapproché */}
+      {/* 3. Montant hors communes identifiées */}
       <article className="rounded-[10px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-medium text-[#64748B]">Montant non rapproché</span>
+          <span className="text-[13px] font-medium text-[#64748B]">Montant hors communes identifiées</span>
           {summary.unmatchedRows > 0 && onInspectAnomalies ? (
             <button
               type="button"
@@ -118,10 +118,10 @@ export const KpiStrip: React.FC<KpiStripProps> = ({ summary, onInspectAnomalies 
         </div>
       </article>
 
-      {/* 4. Débiteurs rapprochés */}
+      {/* 4. Débiteurs répartis par commune */}
       <article className="rounded-[10px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-medium text-[#64748B]">Débiteurs rapprochés</span>
+          <span className="text-[13px] font-medium text-[#64748B]">Débiteurs répartis par commune</span>
           <span className="text-[12px] text-[#64748B]">Clients distincts</span>
         </div>
         <div className="mt-2 font-mono-num text-[22px] font-semibold tracking-tight text-[#1E293B]">
@@ -145,7 +145,7 @@ export const KpiStrip: React.FC<KpiStripProps> = ({ summary, onInspectAnomalies 
           {formatNumber(summary.totalClaims)}
         </div>
         <div className="mt-3 flex items-center justify-between border-t border-[#F1F5F9] pt-2 text-[12px] text-[#64748B]">
-          <span>Rapprochées / hors réf.</span>
+          <span>Affectées / hors référentiel</span>
           <span className="font-mono-num font-medium text-[#1E293B]">
             {formatNumber(summary.matchedClaims)} /{' '}
             {formatNumber(summary.totalClaims - summary.matchedClaims)}
@@ -157,7 +157,7 @@ export const KpiStrip: React.FC<KpiStripProps> = ({ summary, onInspectAnomalies 
       <article className="rounded-[10px] border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] font-medium text-[#64748B]">Montant moyen / client</span>
-          <span className="text-[12px] text-[#64748B]">Sur montant rapproché</span>
+          <span className="text-[12px] text-[#64748B]">Sur montant réparti par commune</span>
         </div>
         <div
           className="mt-2 font-mono-num text-[22px] font-semibold tracking-tight text-[#1E293B]"
