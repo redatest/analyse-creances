@@ -314,6 +314,53 @@ export default function App() {
                 showTop50={false}
               />
 
+              <section className="rounded-[10px] border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <div className="mb-4">
+                  <h2 className="font-display text-[17px] font-semibold text-[#1E293B]">
+                    Agences et communes rattachées
+                  </h2>
+                  <p className="text-[12.5px] text-[#64748B]">
+                    Répartition des communes selon leur agence de rattachement
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {summary.agencyAggregates.map((agency) => {
+                    const agencyCommunes = summary.communeAggregates
+                      .filter((commune) => commune.agencies.includes(agency.code))
+                      .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+                    return (
+                      <article
+                        key={agency.code}
+                        className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5"
+                      >
+                        <div className="mb-2 flex items-center gap-2">
+                          <span
+                            className="h-2.5 w-2.5 shrink-0 rounded-sm"
+                            style={{ backgroundColor: agencyAccentColor(agency.code) }}
+                          />
+                          <h3 className="text-[13px] font-semibold text-[#1E293B]">
+                            {agency.label}
+                          </h3>
+                        </div>
+                        {agencyCommunes.length > 0 ? (
+                          <ul className="space-y-1 border-l border-[#CBD5E1] pl-3">
+                            {agencyCommunes.map((commune) => (
+                              <li key={commune.code} className="text-[12.5px] text-[#475569]">
+                                {commune.name}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="text-[12px] text-[#94A3B8]">
+                            Aucune commune rattachée
+                          </p>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+
               <CreditorsTable
                 creditors={filteredCreditors}
                 unmatchedRecords={summary.unmatchedRecords}
