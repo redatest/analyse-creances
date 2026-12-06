@@ -23,6 +23,7 @@ import {
   agencyDisplay,
   buildMappingFromRows,
   computePortfolioSummary,
+  agencyAccentColor,
   exportToCSV,
   extractBillingGroup,
   getFilteredCreditors,
@@ -214,8 +215,6 @@ export default function App() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         unmatchedCount={summary.unmatchedRows}
-        agencies={summary.agencyAggregates}
-        communes={summary.communeAggregates}
         matchRatePct={summary.matchRatePct}
         totalRows={summary.totalRows}
         sourceName={sourceName}
