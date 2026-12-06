@@ -298,7 +298,7 @@ export function buildMappingFromRows(rows: unknown[][], communes: GeoCommune[]):
   }
 
   if (!mapCodes.size) {
-    throw new Error('Aucune commune du classeur n’a pu être rapprochée des 34 communes de Guelma.');
+    throw new Error('Aucune commune du classeur n’a pu être associée aux 34 communes de Guelma.');
   }
 
   return {
