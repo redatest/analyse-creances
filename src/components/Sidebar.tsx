@@ -12,8 +12,8 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import type { AgencyAggregate, CommuneAggregate, DashboardTab } from '../types/portfolio';
-import { agencyAccentColor, formatNumber } from '../utils/portfolioEngine';
+import type { DashboardTab } from '../types/portfolio';
+import { formatNumber } from '../utils/portfolioEngine';
 
 interface SidebarProps {
   activeTab: DashboardTab;
@@ -138,49 +138,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
           );
         })}
-
-        {/* Agencies and their attached communes */}
-        <div className="mt-2 border-t border-[#164E4E] pt-3">
-          <div className="px-2.5 pb-2 text-[11px] font-medium tracking-wide text-[#7BA7A7]">
-            AGENCES & COMMUNES RATTACHÉES
-          </div>
-          <div className="space-y-2">
-            {agencies.map((agency) => {
-              const agencyCommunes = communes
-                .filter((commune) => commune.agencies.includes(agency.code))
-                .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-              return (
-                <div key={agency.code} className="px-2.5">
-                  <div className="flex items-center gap-2 py-1">
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-sm"
-                      style={{ backgroundColor: agencyAccentColor(agency.code) }}
-                    />
-                    <span className="text-[12.5px] font-semibold text-[#E6F2F2]">
-                      {agency.label}
-                    </span>
-                  </div>
-                  <div className="ml-4 border-l border-[#286060] pl-2">
-                    {agencyCommunes.length > 0 ? (
-                      agencyCommunes.map((commune) => (
-                        <div
-                          key={commune.code}
-                          className="py-1 text-[11.5px] text-[#B2D3D3]"
-                        >
-                          {commune.name}
-                        </div>
-                      ))
-                    ) : (
-                      <div className="py-1 text-[11px] text-[#80AAAA]">
-                        Aucune commune rattachée
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
 
         {/* Data actions */}
         <div className="pt-5">
