@@ -306,7 +306,7 @@ export default function App() {
                 records={records}
                 mapping={mapping}
                 selectedAgencyCode={selectedAgencyCode}
-                selectedCommuneCode={filters.communeCode}
+                selectedCommuneCode={selectedCommuneCode}
                 onSelectAgency={handleSelectAgency}
                 onSelectCommune={handleSelectCommune}
                 showTop50={false}
@@ -334,8 +334,8 @@ export default function App() {
                     communes={summary.communeAggregates}
                     features={communeFeatures}
                     wilayaGeometry={geoData.wilaya.geometry}
-                    selectedCommuneCode={filters.communeCode}
-                    selectedAgencyCode={filters.agencyCode}
+                    selectedCommuneCode={selectedCommuneCode}
+                    selectedAgencyCode={selectedAgencyCode}
                     onSelectCommune={handleSelectCommune}
                     mode="agency"
                   />
@@ -356,8 +356,8 @@ export default function App() {
                   communes={summary.communeAggregates}
                   features={communeFeatures}
                   wilayaGeometry={geoData.wilaya.geometry}
-                  selectedCommuneCode={filters.communeCode}
-                  selectedAgencyCode={filters.agencyCode}
+                  selectedCommuneCode={selectedCommuneCode}
+                  selectedAgencyCode={selectedAgencyCode}
                   onSelectCommune={handleSelectCommune}
                   mode="heat"
                   compact
@@ -373,8 +373,8 @@ export default function App() {
               communes={summary.communeAggregates}
               records={records}
               mapping={mapping}
-              selectedAgencyCode={filters.agencyCode}
-              selectedCommuneCode={filters.communeCode}
+              selectedAgencyCode={selectedAgencyCode}
+              selectedCommuneCode={selectedCommuneCode}
               onSelectAgency={handleSelectAgency}
               onSelectCommune={handleSelectCommune}
               showTop50
