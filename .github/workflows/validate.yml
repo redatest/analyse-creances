@@ -1,0 +1,52 @@
+name: Validate application
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: TypeScript typecheck
+        run: npm run lint
+      - name: Production build check
+        run: npm run build
+      - name: Validate Guelma geographic & agency reference data
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const geo = JSON.parse(fs.readFileSync('src/data/guelma-geo.json', 'utf8'));
+          if (geo.wilaya?.code !== '24') throw new Error('Le référentiel ne cible pas la wilaya 24.');
+          if (!Array.isArray(geo.communes) || geo.communes.length !== 34) {
+            throw new Error('Le référentiel doit contenir 34 communes.');
+          }
+          const communes = JSON.parse(fs.readFileSync('src/data/guelma-communes.json', 'utf8'));
+          if (!Array.isArray(communes.features) || communes.features.length !== 34) {
+            throw new Error('Le GeoJSON communal doit contenir 34 polygones.');
+          }
+          const mapping = JSON.parse(fs.readFileSync('src/data/default-mapping.json', 'utf8'));
+          if (!Array.isArray(mapping) || mapping.length < 30) {
+            throw new Error('Table de correspondance commune/agence invalide.');
+          }
+          console.log('Validation réussie : 34 communes, 34 polygones et table de correspondance valides.');
+          NODE

@@ -1,0 +1,6 @@
+{
+  "name": "Créances Guelma — Analyse de Portefeuille",
+  "description": "Dashboard SaaS d'analyse commerciale du portefeuille de créances de la Wilaya de Guelma : cartographie communale, suivi par agence, diagnostic qualité et classements créanciers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
