@@ -87,7 +87,7 @@ export const CreditorsTable: React.FC<CreditorsTableProps> = ({
 
   const handleExportAnomalies = () => {
     exportToCSV(
-      'creances_non_rapprochees.csv',
+      'creances_hors_communes_identifiees.csv',
       [
         'Numero Client',
         'Intitulé Client',
@@ -115,7 +115,7 @@ export const CreditorsTable: React.FC<CreditorsTableProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-[18px] font-semibold text-[#1E293B]">
-              Contrôle qualité · Créances non rapprochées
+              Contrôle qualité · Créances hors communes identifiées
             </h2>
             <p className="text-[13px] text-[#64748B]">
               Lignes dont le code commune source est absent du référentiel des 34 communes de Guelma
@@ -128,7 +128,7 @@ export const CreditorsTable: React.FC<CreditorsTableProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-[13px] font-medium text-[#1E293B] hover:bg-[#F8FAFC] disabled:opacity-40 whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5 text-[#64748B]" />
-            <span>Exporter non rapprochés ({formatNumber(unmatchedRecords.length)})</span>
+            <span>Exporter sans commune identifiée ({formatNumber(unmatchedRecords.length)})</span>
           </button>
         </div>
 
@@ -148,7 +148,7 @@ export const CreditorsTable: React.FC<CreditorsTableProps> = ({
               {pageAnomalies.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-10 text-center text-[#10B981] font-medium">
-                    Aucune anomalie détectée : 100 % des lignes sont rapprochées.
+                    Aucune anomalie détectée : toutes les lignes sont affectées à une commune.
                   </td>
                 </tr>
               ) : (
@@ -342,7 +342,7 @@ export const CreditorsTable: React.FC<CreditorsTableProps> = ({
             {pageCreditors.length === 0 ? (
               <tr>
                 <td colSpan={7} className="px-4 py-10 text-center text-[#64748B]">
-                  Aucun créancier rapproché ne correspond aux critères sélectionnés.
+                  Aucun créancier ne correspond aux critères sélectionnés.
                 </td>
               </tr>
             ) : (
