@@ -1,4 +1,4 @@
-export type DashboardTab = 'overview' | 'map' | 'agencies' | 'creditors' | 'anomalies';
+export type DashboardTab = 'overview' | 'map' | 'agencies' | 'agency-communes' | 'creditors' | 'anomalies';
 
 export interface GeoCommune {
   code: string;
