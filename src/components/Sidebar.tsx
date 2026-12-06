@@ -2,8 +2,6 @@ import React from 'react';
 import {
   AlertTriangle,
   Building2,
-  ChevronDown,
-  ChevronRight,
   FileSpreadsheet,
   LayoutDashboard,
   Map as MapIcon,
@@ -19,8 +17,6 @@ interface SidebarProps {
   activeTab: DashboardTab;
   onSelectTab: (tab: DashboardTab) => void;
   unmatchedCount: number;
-  agencies: AgencyAggregate[];
-  communes: CommuneAggregate[];
   matchRatePct: number;
   totalRows: number;
   sourceName: string;
@@ -48,8 +44,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
   onSelectTab,
   unmatchedCount,
-  agencies,
-  communes,
   matchRatePct,
   totalRows,
   sourceName,
@@ -60,8 +54,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   mobileOpen,
   onCloseMobile,
 }) => {
-  const [expandedAgency, setExpandedAgency] = React.useState<string>('');
-
   const sidebarBody = (
     <div className="flex h-full w-[248px] flex-col bg-[#0D3B3B] text-[#F8FAFC] select-none">
       {/* Brand header */}
