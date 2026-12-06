@@ -175,7 +175,7 @@ export const CommuneDetailPanel: React.FC<CommuneDetailPanelProps> = ({
                 {topItems.length === 0 ? (
                   <tr>
                     <td colSpan={4} className="px-3 py-6 text-center text-[#64748B]">
-                      Aucun créancier rapproché dans cette commune.
+                      Aucun créancier enregistré dans cette commune.
                     </td>
                   </tr>
                 ) : (
