@@ -65,6 +65,9 @@ export default function App() {
   } | null>(null);
 
   const [mapMode, setMapMode] = useState<'agency' | 'heat'>('agency');
+  // Sélections cartographiques indépendantes des filtres du tableau des créanciers.
+  const [selectedCommuneCode, setSelectedCommuneCode] = useState('');
+  const [selectedAgencyCode, setSelectedAgencyCode] = useState('');
   const [filters, setFilters] = useState<CreditorFilters>(INITIAL_FILTERS);
 
   const csvInputRef = useRef<HTMLInputElement>(null);
@@ -87,8 +90,8 @@ export default function App() {
   );
 
   const selectedCommuneObj = useMemo(
-    () => summary.communeAggregates.find((c) => c.code === filters.communeCode) || null,
-    [summary.communeAggregates, filters.communeCode]
+    () => summary.communeAggregates.find((c) => c.code === selectedCommuneCode) || null,
+    [summary.communeAggregates, selectedCommuneCode]
   );
 
   const hasActiveFilters = Boolean(
@@ -103,15 +106,17 @@ export default function App() {
   );
 
   const handleSelectCommune = (code: string) => {
-    setFilters((prev) => ({ ...prev, communeCode: code }));
+    setSelectedCommuneCode(code);
   };
 
   const handleSelectAgency = (code: string) => {
-    setFilters((prev) => ({ ...prev, agencyCode: code }));
+    setSelectedAgencyCode(code);
   };
 
   const handleResetFilters = () => {
     setFilters(INITIAL_FILTERS);
+    setSelectedCommuneCode('');
+    setSelectedAgencyCode('');
   };
 
   const handleImportCSV = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -225,7 +230,7 @@ export default function App() {
           activeTab={activeTab}
           selectedCommuneName={selectedCommuneObj?.name}
           selectedAgencyLabel={
-            filters.agencyCode ? agencyDisplay(filters.agencyCode) : undefined
+            selectedAgencyCode ? agencyDisplay(selectedAgencyCode) : undefined
           }
           hasActiveFilters={hasActiveFilters}
           onResetFilters={handleResetFilters}
@@ -276,8 +281,8 @@ export default function App() {
                     communes={summary.communeAggregates}
                     features={communeFeatures}
                     wilayaGeometry={geoData.wilaya.geometry}
-                    selectedCommuneCode={filters.communeCode}
-                    selectedAgencyCode={filters.agencyCode}
+                    selectedCommuneCode={selectedCommuneCode}
+                    selectedAgencyCode={selectedAgencyCode}
                     onSelectCommune={handleSelectCommune}
                     mode={mapMode}
                     onModeChange={setMapMode}
@@ -300,7 +305,7 @@ export default function App() {
                 communes={summary.communeAggregates}
                 records={records}
                 mapping={mapping}
-                selectedAgencyCode={filters.agencyCode}
+                selectedAgencyCode={selectedAgencyCode}
                 selectedCommuneCode={filters.communeCode}
                 onSelectAgency={handleSelectAgency}
                 onSelectCommune={handleSelectCommune}
