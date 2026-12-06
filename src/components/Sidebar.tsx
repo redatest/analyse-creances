@@ -4,6 +4,7 @@ import {
   Building2,
   FileSpreadsheet,
   LayoutDashboard,
+  ListTree,
   Map as MapIcon,
   RotateCcw,
   Upload,
@@ -36,6 +37,7 @@ const NAV_ITEMS: Array<{
   { id: 'overview', label: 'Vue d’ensemble', icon: LayoutDashboard },
   { id: 'map', label: 'Cartographie', icon: MapIcon },
   { id: 'agencies', label: 'Agences & Top 50', icon: Building2 },
+  { id: 'agency-communes', label: 'Agences & communes', icon: ListTree },
   { id: 'creditors', label: 'Créanciers', icon: Users },
   { id: 'anomalies', label: 'Anomalies', icon: AlertTriangle },
 ];
