@@ -209,7 +209,16 @@ export function parsePortfolioCSV(text: string): {
   // Les champs de statut, état facture, dates de paiement/annulation,
   // mode de règlement et actions sont volontairement ignorés.
   const ci = findCol(h, ['code client', 'numero client', 'numéro client']);
-  const ni = findCol(h, ['client', 'intitulé client', 'intitule client'], ['code']);
+  // Prioriser le véritable intitulé du créancier. Une colonne « Client »
+  // peut en réalité contenir le type de client (ex. « Compte particulier »).
+  const explicitNameIdx = findCol(
+    h,
+    ['intitulé client', 'intitule client', 'nom client', 'nom du client', 'raison sociale'],
+    ['code', 'type', 'catégorie', 'categorie', 'segment']
+  );
+  const ni = explicitNameIdx >= 0
+    ? explicitNameIdx
+    : findCol(h, ['client'], ['code', 'type', 'catégorie', 'categorie', 'segment']);
   const ri = findCol(h, ['referance', 'référence', 'reference', 'référence lieux', 'reference lieux']);
   const ai = findCol(h, ['montant', 'montant (en da)']);
   const di = findCol(h, ['adresse lieux', 'adresse']);
