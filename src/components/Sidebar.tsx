@@ -2,6 +2,8 @@ import React from 'react';
 import {
   AlertTriangle,
   Building2,
+  ChevronDown,
+  ChevronRight,
   FileSpreadsheet,
   LayoutDashboard,
   Map as MapIcon,
@@ -10,13 +12,15 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import type { DashboardTab } from '../types/portfolio';
-import { formatNumber } from '../utils/portfolioEngine';
+import type { AgencyAggregate, CommuneAggregate, DashboardTab } from '../types/portfolio';
+import { agencyAccentColor, formatMoney, formatNumber } from '../utils/portfolioEngine';
 
 interface SidebarProps {
   activeTab: DashboardTab;
   onSelectTab: (tab: DashboardTab) => void;
   unmatchedCount: number;
+  agencies: AgencyAggregate[];
+  communes: CommuneAggregate[];
   matchRatePct: number;
   totalRows: number;
   sourceName: string;
@@ -44,6 +48,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
   onSelectTab,
   unmatchedCount,
+  agencies,
+  communes,
   matchRatePct,
   totalRows,
   sourceName,
@@ -54,6 +60,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   mobileOpen,
   onCloseMobile,
 }) => {
+  const [expandedAgency, setExpandedAgency] = React.useState<string>('');
+
   const sidebarBody = (
     <div className="flex h-full w-[248px] flex-col bg-[#0D3B3B] text-[#F8FAFC] select-none">
       {/* Brand header */}
@@ -130,6 +138,82 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
           );
         })}
+
+        {/* Agency directory and attached communes */}
+        <div className="mt-2 border-t border-[#164E4E] pt-3">
+          <div className="px-2.5 pb-2 text-[11px] font-medium tracking-wide text-[#7BA7A7]">
+            AGENCES & COMMUNES RATTACHÉES
+          </div>
+          <div className="space-y-1">
+            {agencies.map((agency) => {
+              const expanded = expandedAgency === agency.code;
+              const agencyCommunes = communes
+                .filter((commune) => commune.agencies.includes(agency.code))
+                .sort((a, b) => b.amount - a.amount);
+              return (
+                <div key={agency.code} className="rounded-lg">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedAgency(expanded ? '' : agency.code)}
+                    aria-expanded={expanded}
+                    className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                      expanded ? 'bg-[#134646]' : 'hover:bg-[#134646]'
+                    }`}
+                  >
+                    {expanded ? (
+                      <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#10B981]" />
+                    ) : (
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#7BA7A7]" />
+                    )}
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-sm"
+                      style={{ backgroundColor: agencyAccentColor(agency.code) }}
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[12.5px] font-medium text-[#E6F2F2]">
+                        {agency.label}
+                      </span>
+                      <span className="block text-[10.5px] text-[#8EB8B8]">
+                        {agencyCommunes.length} communes · {formatNumber(agency.clientsCount)} débiteurs
+                      </span>
+                    </span>
+                    <span className="shrink-0 font-mono-num text-[10.5px] text-[#B2D3D3]">
+                      {formatMoney(agency.amount)}
+                    </span>
+                  </button>
+                  {expanded && (
+                    <div className="ml-5 border-l border-[#286060] py-1 pl-2">
+                      {agencyCommunes.length === 0 ? (
+                        <p className="px-2 py-1.5 text-[11px] text-[#8EB8B8]">
+                          Aucune commune rattachée
+                        </p>
+                      ) : (
+                        agencyCommunes.map((commune) => (
+                          <div
+                            key={commune.code}
+                            className="flex items-start justify-between gap-2 rounded-md px-2 py-1.5"
+                          >
+                            <span className="min-w-0">
+                              <span className="block truncate text-[11.5px] text-[#D5E7E7]">
+                                {commune.name}
+                              </span>
+                              <span className="block text-[10px] text-[#80AAAA]">
+                                {formatNumber(commune.clients)} débiteurs · {formatNumber(commune.claims)} créances
+                              </span>
+                            </span>
+                            <span className="shrink-0 pt-0.5 font-mono-num text-[10px] text-[#A9CACA]">
+                              {formatMoney(commune.amount)}
+                            </span>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Data actions */}
         <div className="pt-5">
